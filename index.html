@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contrato Oficial de Amizade</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1137b3, #2e3dc1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container {
+    background: #ffffff;
+    padding: 30px;
+    max-width: 420px;
+    width: 90%;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.clausulas {
+    text-align: left;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.clausulas li {
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.botoes button {
+    width: 100%;
+    margin: 6px 0;
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.nao-aceito {
+    position: absolute;
+    background: #ff3b3b;
+}
+
+.confirmacao {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #fff;
+    z-index: 999;
+}
+
+.confirmacao img {
+    max-width: 260px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.clausula-secreta {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ffd700;
+    display: none;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📜 Contrato de Amizade 2026</h1>
+
+    <ul class="clausulas">
+        <li>Proibido sumir sem avisar (multa: fazer whey pra mim kkk).</li>
+        <li>Proibido deixar desatualizada das fofocas (hunf).</li>
+        <li>Muitos trabalhos juntos, por favor. </li>
+        <li>Áudios longos serão ouvidos, amo receber.</li>
+        <li>Cancelamento da amizade não permitido, nem com terapia. kkkkk </li>
+    </ul>
+
+    <input type="text" id="nomeAmiga" placeholder="Põe seu nominho aqui, põe ✍️">
+
+    <div class="botoes">
+        <button onclick="renovarContrato()">ACEITO 😇</button>
+        <button onclick="renovarContrato()">ACEITO SEM LER 🙈</button>
+        <button onclick="renovarContrato()">ACEITO SOB PRESSÃO 😅</button>
+        <button class="nao-aceito" onmouseenter="fugir(this)">NÃO ACEITO ❌</button>
+    </div>
+</div>
+
+<div class="confirmacao" id="confirmacao">
+    <audio id="plim">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-positive-interface-beep-221.mp3" type="audio/mpeg">
+    </audio>
+
+    <img src="beatriz.jpg" alt="Contrato renovado">
+    <h2 id="mensagemFinal"></h2>
+
+    <div class="clausula-secreta" id="clausulaSecreta">
+        🔒 Cláusula secreta ativada:<br>
+        <li>Agora já era. Amizade renovada automaticamente. hahahaha</li>
+        É nois Derlei, um 2026 incrível! Obrigada pela parceria esse ano! 
+        Que Deus abençoe muito sua vida e tudo que fez por mim. Seguimos juntos! 
+    </div>
+</div>
+
+<script>
+function renovarContrato() {
+    const nome = document.getElementById("nomeAmiga").value || "Derlei, não dá pra fugir";
+
+    document.getElementById("mensagemFinal").innerHTML =
+        `Contrato renovado com sucesso, <strong>${nome}</strong>! 👍`;
+
+    document.getElementById("confirmacao").style.display = "flex";
+    document.getElementById("clausulaSecreta").style.display = "block";
+    document.getElementById("plim").play();
+}
+
+function fugir(botao) {
+    const largura = window.innerWidth - botao.offsetWidth;
+    const altura = window.innerHeight - botao.offsetHeight;
+
+    const x = Math.random() * largura;
+    const y = Math.random() * altura;
+
+    botao.style.left = x + "px";
+    botao.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
